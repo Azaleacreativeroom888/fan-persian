@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باغ مانگا | مانگا و تصویرسازی به زبان فارسی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --umber:#3b1c14;      /* 濃い赤茶（背景・文字） */
+  --brick:#8c3b2a;      /* 煉瓦色（メイン） */
+  --rust:#b5543a;       /* 明るい赤茶 */
+  --saffron:#d1a145;    /* サフラン金（アクセント） */
+  --tile:#1f7d80;       /* ペルシャタイルのターコイズ */
+  --sand:#ecd9bd;       /* 砂色 */
+  --ink:#2a130d;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1'/%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1' transform='rotate(45 22 22)'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23d1a145' fill-opacity='.35'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  background:var(--sand);color:var(--ink);line-height:1.9;font-size:17px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+
+/* ヘッダー */
+header{background:var(--umber);color:var(--sand);border-bottom:4px solid var(--saffron)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:30px;text-decoration:none;color:var(--saffron);line-height:1.3}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--saffron);color:var(--saffron)}
+
+/* ヒーロー：ミフラーブ（アーチ） */
+.hero{background:var(--brick) var(--star);padding:56px 20px 0;text-align:center;overflow:hidden}
+.arch{
+  width:min(560px,100%);margin:0 auto;
+  background:var(--umber) var(--star);
+  border:3px solid var(--saffron);border-bottom:none;
+  border-radius:280px 280px 0 0 / 230px 230px 0 0;
+  padding:104px 28px 48px;color:var(--sand);position:relative;
+}
+.arch::before{
+  content:"";position:absolute;inset:12px 12px 0;
+  border:2px solid var(--tile);border-bottom:none;
+  border-radius:268px 268px 0 0 / 220px 220px 0 0;pointer-events:none;
+}
+.arch h1{font-family:'Lalezar',Tahoma,sans-serif;font-weight:400;font-size:clamp(48px,11vw,84px);line-height:1.2;color:var(--saffron)}
+.arch p{margin:10px auto 26px;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;padding:9px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--saffron)}
+.btn.main{background:var(--saffron);color:var(--umber)}
+.btn.main:hover{background:var(--sand)}
+.btn.sub{color:var(--sand)}
+.btn.sub:hover{background:var(--saffron);color:var(--umber)}
+
+/* セクション共通 */
+section{max-width:1040px;margin:0 auto;padding:60px 20px}
+h2{font-family:'Lalezar',Tahoma,sans-serif;font-weight:400;font-size:38px;color:var(--brick);line-height:1.4;margin-bottom:14px}
+
+/* 自己紹介 */
+.about{display:grid;grid-template-columns:1fr 2fr;gap:28px 48px;align-items:start}
+.about h2{border-inline-start:8px solid var(--tile);padding-inline-start:16px}
+.about p+p{margin-top:12px}
+
+/* 新着カード */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:20px}
+.page{
+  aspect-ratio:3/4;background:#f6ead3;border:3px solid var(--umber);
+  border-radius:120px 120px 6px 6px / 60px 60px 6px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:20px;text-align:center;box-shadow:6px 6px 0 var(--brick);
+}
+.page b{font-size:20px;color:var(--brick)}
+.page span{font-size:15px;color:var(--tile);font-weight:600}
+
+/* 翻訳ログ告知帯 */
+.log{background:var(--tile);color:#f6ead3;border-block:4px solid var(--saffron)}
+.log-in{max-width:1040px;margin:0 auto;padding:44px 20px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+.log h2{color:var(--saffron);margin-bottom:4px}
+.log p{max-width:34em}
+
+footer{background:var(--umber);color:var(--sand);text-align:center;padding:26px 20px;font-size:15px}
+footer a{color:var(--saffron)}
+
+@media (max-width:700px){
+  .about{grid-template-columns:1fr}
+  .arch{padding-top:92px;border-radius:200px 200px 0 0 / 170px 170px 0 0}
+  .arch::before{border-radius:188px 188px 0 0 / 160px 160px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">باغ مانگا</a>
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html" aria-current="page">خانه</a></li>
+        <li><a href="translation.html">دفترچه ترجمه</a></li>
+        <li><a href="blog.html">وبلاگ</a></li>
+        <li><a href="gallery.html">گالری</a></li>
+        <li><a href="contact.html">تماس</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="arch">
+      <h1>باغ مانگا</h1>
+      <p>مانگا و تصویرسازی از ژاپن، به زبان فارسی. داستان‌های مصور را می‌کشم و برای شما فارسی‌شان می‌کنم.</p>
+      <div class="btns">
+        <a class="btn main" href="gallery.html">مشاهده گالری</a>
+        <a class="btn sub" href="translation.html">دفترچه ترجمه</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <h2>درباره‌ی من</h2>
+    <div>
+      <p>سلام! من ریچان هستم، مانگاکا و تصویرگر ساکن ژاپن. مانگاهایم را به ژاپنی می‌کشم و حالا می‌خواهم آن‌ها را برای خوانندگان فارسی‌زبان هم منتشر کنم.</p>
+      <p>در این سایت فصل‌های تازه، تصویرسازی‌ها و یادداشت‌های ترجمه را پیدا می‌کنید.</p>
+    </div>
+  </section>
+
+  <section id="latest" style="padding-top:0">
+    <h2>تازه‌ترین آثار</h2>
+    <div class="works">
+      <article class="page"><b>فصل اول</b><span>به‌زودی</span></article>
+      <article class="page"><b>فصل دوم</b><span>به‌زودی</span></article>
+      <article class="page"><b>تصویرسازی</b><span>به‌زودی</span></article>
+    </div>
+  </section>
+
+  <div class="log">
+    <div class="log-in">
+      <div>
+        <h2>دفترچه ترجمه</h2>
+        <p>مراحل ترجمه‌ی مانگا از ژاپنی به فارسی را اینجا ثبت می‌کنم: واژه‌های دشوار، انتخاب‌ها و نکته‌ها.</p>
+      </div>
+      <a class="btn main" href="translation.html">خواندن دفترچه</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© ۲۰۲۶ Azalea Creative Room</p>
+</footer>
+
+</body>
+</html>
