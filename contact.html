@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس و پیوندها | باغ مانگا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --umber:#3b1c14; --brick:#8c3b2a; --rust:#b5543a;
+  --saffron:#d1a145; --tile:#1f7d80; --sand:#ecd9bd; --sand-dk:#dcc59d;
+  --paper:#f6ead3; --ink:#2a130d; --err:#a3262a;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1'/%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1' transform='rotate(45 22 22)'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23d1a145' fill-opacity='.35'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,Tahoma,sans-serif;
+  background:var(--sand);color:var(--ink);line-height:1.9;font-size:17px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+
+/* ヘッダー（他ページと共通） */
+header.site{background:var(--umber);color:var(--sand);border-bottom:4px solid var(--saffron)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:30px;text-decoration:none;color:var(--saffron);line-height:1.3}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--saffron);color:var(--saffron)}
+
+.tile-bar{height:14px;background:repeating-linear-gradient(90deg,var(--brick) 0,var(--brick) 18px,var(--saffron) 18px,var(--saffron) 36px,var(--tile) 36px,var(--tile) 54px,var(--sand) 54px,var(--sand) 72px)}
+
+.page-header{background:var(--brick) var(--star);color:var(--sand);text-align:center;padding:44px 20px 38px}
+.page-header h1{font-family:'Lalezar',Tahoma,sans-serif;font-weight:400;font-size:clamp(40px,8vw,60px);line-height:1.3;color:var(--saffron)}
+.page-header .subtitle{opacity:.85;letter-spacing:3px;font-size:.85rem;direction:ltr}
+.page-header .lead{margin-top:10px}
+.page-header small{display:block;opacity:.8;font-size:.85rem}
+
+.main-wrap{max-width:900px;margin:0 auto;padding:44px 20px 80px}
+
+/* セクション見出し */
+.section-label{font-weight:800;color:var(--rust);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.section-label small{font-weight:400;opacity:.65;font-size:.8rem}
+.section-label::after{content:'';flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--sand-dk) 0,var(--sand-dk) 6px,transparent 6px,transparent 12px)}
+
+/* リンクカード */
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-bottom:44px}
+.link-card{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--paper);border:2px solid var(--umber);border-radius:4px;box-shadow:4px 4px 0 var(--sand-dk);padding:14px 16px;position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.link-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--saffron)}
+.link-card:hover{box-shadow:6px 6px 0 var(--rust);transform:translate(-2px,-2px)}
+.link-icon{font-size:24px;flex-shrink:0;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--sand);border:2px solid var(--sand-dk);border-radius:3px}
+.link-text{flex:1;min-width:0}
+.link-name{display:block;font-weight:800;color:var(--brick);line-height:1.5}
+.link-desc{display:block;font-size:.82rem;color:var(--tile);font-weight:600;line-height:1.6}
+.link-arrow{font-size:22px;color:var(--rust);flex-shrink:0}
+
+/* フォーム */
+.form-card{background:var(--paper);border:2px solid var(--umber);border-radius:4px;box-shadow:5px 5px 0 var(--sand-dk);padding:28px 30px;margin-bottom:34px;position:relative}
+.form-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--saffron)}
+.form-intro{margin-bottom:22px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-weight:800;font-size:.9rem;color:var(--umber);margin-bottom:4px}
+.required{color:var(--err);font-style:normal}
+.form-input,.form-textarea{width:100%;background:#fffaf0;border:2px solid var(--sand-dk);border-radius:3px;color:var(--ink);font:inherit;font-size:1rem;padding:9px 14px}
+.form-input:focus,.form-textarea:focus{border-color:var(--tile);outline:none;box-shadow:0 0 0 3px rgba(31,125,128,.2)}
+.form-textarea{resize:vertical;min-height:150px}
+.field-error{display:block;font-size:.82rem;color:var(--err);margin-top:4px}
+.form-submit{display:inline-flex;align-items:center;gap:8px;background:var(--brick);border:2px solid var(--umber);border-radius:999px;color:var(--sand);font:inherit;font-weight:800;padding:8px 32px;cursor:pointer}
+.form-submit:hover{background:var(--umber)}
+.form-submit:disabled{opacity:.5;cursor:not-allowed}
+.form-success{background:#e3efe6;border:2px solid var(--tile);border-radius:3px;padding:14px 18px;text-align:center;color:#124f52;font-weight:600;margin-bottom:20px}
+.form-success-icon{display:block;font-size:1.3rem;color:var(--tile)}
+.form-error-global{background:#f6dcdc;border:2px solid var(--err);border-radius:3px;padding:12px 16px;color:var(--err);margin-bottom:16px}
+
+.back-link{display:inline-block;color:var(--brick);text-decoration:none;font-weight:800;font-size:.92rem;border-bottom:2px solid transparent}
+.back-link:hover{border-bottom-color:var(--brick)}
+
+/* フッター */
+footer{background:var(--umber);color:var(--sand);text-align:center;padding:30px 20px;font-size:.9rem;border-top:4px solid var(--saffron)}
+.notice{max-width:800px;margin:0 auto 22px;padding-bottom:20px;border-bottom:1px solid rgba(209,161,69,.35);font-size:.8rem;line-height:1.9;opacity:.85}
+.notice p+p{margin-top:8px;direction:ltr}
+.footer-logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:1.6rem;color:var(--saffron)}
+.footer-links{display:flex;gap:6px 20px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.footer-links a{color:var(--saffron);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+
+@media (max-width:600px){
+  .link-grid{grid-template-columns:1fr}
+  .form-card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">باغ مانگا</a>
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="translation.html">دفترچه ترجمه</a></li>
+        <li><a href="blog.html">وبلاگ</a></li>
+        <li><a href="gallery.html">گالری</a></li>
+        <li><a href="contact.html" aria-current="page">تماس</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="tile-bar"></div>
+<div class="page-header">
+  <h1>تماس و پیوندها</h1>
+  <p class="subtitle">— Links &amp; Contact —</p>
+  <p class="lead">برای تماس، از شبکه‌های اجتماعی زیر یا فرم پایین صفحه استفاده کنید.</p>
+  <small>リンク・お問い合わせ</small>
+</div>
+<div class="tile-bar"></div>
+
+<main class="main-wrap">
+
+  <p class="section-label">سایت‌های انتشار مانگا و تصویرسازی <small>漫画・イラスト掲載サイト</small></p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+      <div class="link-icon">📚</div>
+      <div class="link-text">
+        <span class="link-name">Jump Rookie</span>
+        <span class="link-desc">انتشار مانگای اورجینال</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+    <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+      <div class="link-icon">🎨</div>
+      <div class="link-text">
+        <span class="link-name">Pixiv</span>
+        <span class="link-desc">فن‌آرت‌ها این‌جا منتشر می‌شوند</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">شبکه‌های اجتماعی و موارد دیگر <small>SNS・その他</small></p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+      <div class="link-icon">🦋</div>
+      <div class="link-text">
+        <span class="link-name">Bluesky</span>
+        <span class="link-desc">خبرهای تازه و اعلام آثار</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+    <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+      <div class="link-icon">🎬</div>
+      <div class="link-text">
+        <span class="link-name">YouTube (LilyPopins)</span>
+        <span class="link-desc">کانال ویدیو</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+    <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+      <div class="link-icon">🌸</div>
+      <div class="link-text">
+        <span class="link-name">وب‌سایت LilyPopins</span>
+        <span class="link-desc">وب‌سایتی جداگانه</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">وب‌سایت‌های Azalea72 <small>Azalea72のホームページ</small></p>
+  <div class="link-grid">
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+      <div class="link-icon">📖</div>
+      <div class="link-text">
+        <span class="link-name">سایت نقد و بررسی</span>
+        <span class="link-desc">یادداشت‌هایی درباره‌ی کتاب، انیمه، فیلم، بازی و رمان</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+      <div class="link-icon">🍔</div>
+      <div class="link-text">
+        <span class="link-name">English Site</span>
+        <span class="link-desc">سایتی برای انگلیسی‌زبان‌ها و انگلیسی‌آموزان</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+      <div class="link-icon">☁️</div>
+      <div class="link-text">
+        <span class="link-name">سایت نقاشی آبرنگ</span>
+        <span class="link-desc">نمایش نقاشی‌های آبرنگ</span>
+      </div>
+      <span class="link-arrow">‹</span>
+    </a>
+
+  </div>
+
+  <p class="section-label">فرم تماس <small>お問い合わせフォーム</small></p>
+
+  <div class="form-card">
+    <p class="form-intro">سؤال یا نظری دارید؟ از این‌جا برایم بنویسید.<br>پیام شما به Gmail می‌رسد و پاسخ می‌دهم.</p>
+
+    <div data-fs-success class="form-success" style="display:none;">
+      <span class="form-success-icon">✦</span>
+      <p>پیام ارسال شد. ممنون!</p>
+    </div>
+
+    <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+    <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="name">نام</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="Azalea72" dir="auto">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">ایمیل <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" dir="ltr" required>
+        <span data-fs-error="email" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">پیام <span class="required">*</span></label>
+        <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="پیام خود را بنویسید…" rows="6" dir="auto" required></textarea>
+        <span data-fs-error="message" class="field-error"></span>
+      </div>
+
+      <button class="form-submit" type="submit" data-fs-submit-btn>
+        <span class="submit-icon">📮</span> ارسال
+      </button>
+
+    </form>
+  </div>
+
+  <a class="back-link" href="index.html">→ بازگشت به صفحه‌ی اصلی</a>
+
+</main>
+
+<footer>
+  <div class="notice">
+    <p>استفاده از تصاویر، متن‌ها و آثار این سایت برای آموزش هوش مصنوعی، بازکشی (ترِیس)، بازنشر یا کپی بدون اجازه و هرگونه استفاده‌ی ثانویه ممنوع است. لطفاً اسکرین‌شات‌ها را بدون اجازه منتشر یا نقل نکنید.</p>
+    <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+  </div>
+  <div class="footer-logo">باغ مانگا</div>
+  <div class="footer-links">
+    <a href="index.html">خانه</a>
+    <a href="translation.html">دفترچه ترجمه</a>
+    <a href="blog.html">وبلاگ</a>
+    <a href="gallery.html">گالری</a>
+    <a href="contact.html">تماس</a>
+  </div>
+  <p>© ۲۰۲۶ Azalea Creative Room</p>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
