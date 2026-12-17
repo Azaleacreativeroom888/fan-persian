@@ -46,13 +46,12 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--saffron);color:
 .main-col{flex:3;min-width:0}
 .sidebar-col{flex:1;min-width:200px;position:sticky;top:20px}
 
-.sidebar-block{background:var(--paper);border:2px solid var(--sand-dk);border-radius:4px;box-shadow:4px 4px 0 var(--sand-dk);padding:20px}
+.sidebar-block{direction:ltr;background:var(--paper);border:2px solid var(--sand-dk);border-radius:4px;box-shadow:4px 4px 0 var(--sand-dk);padding:20px}
 .sidebar-block h3{font-size:.95rem;font-weight:800;color:var(--rust);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--sand-dk)}
-.sidebar-block h3 small{font-weight:400;opacity:.7;margin-inline-start:6px}
-.sidebar-links{direction:ltr}
-.side-link{display:block;text-decoration:none;color:var(--umber);font-size:.88rem;font-weight:600;line-height:1.5;padding:9px 6px;border-bottom:1px dashed var(--sand-dk)}
-.side-link:last-child{border-bottom:none}
-.side-link:hover{background:var(--sand-dk);color:var(--brick)}
+.sidebar-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--umber);font-size:.88rem;font-weight:600;line-height:1.5;padding:9px 6px;border-bottom:1px dashed var(--sand-dk)}
+.sidebar-link::before{content:"▶";font-size:.65rem;color:var(--brick);flex-shrink:0}
+.sidebar-link:last-child{border-bottom:none}
+.sidebar-link:hover{background:var(--sand-dk);color:var(--brick)}
 
 /* 戻るリンク */
 .back-link{display:inline-block;color:var(--brick);text-decoration:none;font-weight:800;font-size:.92rem;margin-bottom:24px;border-bottom:2px solid transparent}
@@ -270,13 +269,11 @@ footer{background:var(--umber);color:var(--sand);text-align:center;padding:30px 
 
   <aside class="sidebar-col">
     <div class="sidebar-block">
-      <h3 lang="fa">فهرست یادداشت‌ها <small>目次</small></h3>
-      <div class="sidebar-links">
-        <a class="side-link" href="#note0">★ 私の人生は、その瞬間から…</a>
-        <a class="side-link" href="#note1">1　河童を捕まえて…</a>
-        <a class="side-link" href="#note2">2　借金作ってなにしてるの？</a>
-        <a class="side-link" href="#note3">3　あんたなんか人間じゃない</a>
-      </div>
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">小説のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
     </div>
   </aside>
 
