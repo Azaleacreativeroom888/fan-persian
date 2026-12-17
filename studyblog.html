@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>یادداشت‌های مطالعه | باغ مانگا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --umber:#3b1c14; --brick:#8c3b2a; --rust:#b5543a;
+  --saffron:#d1a145; --tile:#1f7d80; --sand:#ecd9bd; --sand-dk:#dcc59d;
+  --paper:#f6ead3; --ink:#2a130d;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1'/%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1' transform='rotate(45 22 22)'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23d1a145' fill-opacity='.35'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,Tahoma,sans-serif;
+  background:var(--sand);color:var(--ink);line-height:1.9;font-size:17px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+[lang="fa"]{unicode-bidi:isolate}
+
+/* ヘッダー（index.html / translation.htmlと共通） */
+header{background:var(--umber);color:var(--sand);border-bottom:4px solid var(--saffron)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:30px;text-decoration:none;color:var(--saffron);line-height:1.3}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--saffron);color:var(--saffron)}
+
+.tile-bar{height:14px;background:repeating-linear-gradient(90deg,var(--brick) 0,var(--brick) 18px,var(--saffron) 18px,var(--saffron) 36px,var(--tile) 36px,var(--tile) 54px,var(--sand) 54px,var(--sand) 72px)}
+
+.page-header{background:var(--brick) var(--star);color:var(--sand);text-align:center;padding:44px 20px 38px}
+.page-header h1{font-family:'Lalezar',Tahoma,sans-serif;font-weight:400;font-size:clamp(40px,8vw,60px);line-height:1.3;color:var(--saffron)}
+.page-header p{margin-top:4px}
+.page-header small{display:block;opacity:.8;font-size:.85rem}
+
+/* 日記カード */
+.container{max-width:760px;margin:48px auto 80px;padding:0 20px;display:flex;flex-direction:column;gap:22px}
+.back-link{align-self:flex-start;color:var(--brick);text-decoration:none;font-weight:800;font-size:.92rem;border-bottom:2px solid transparent}
+.back-link:hover{border-bottom-color:var(--brick)}
+
+.entry-card{direction:ltr;background:var(--paper);border:2px solid var(--umber);border-radius:4px;box-shadow:5px 5px 0 var(--sand-dk);overflow:hidden;animation:fadeUp .4s ease both}
+.entry-card:nth-of-type(2){animation-delay:.08s}
+.entry-header{background:var(--saffron);border-bottom:2px solid var(--umber);padding:8px 18px}
+.entry-date{font-weight:800;letter-spacing:1.5px;color:var(--umber)}
+.entry-body{padding:18px 20px 22px}
+.entry-body p{font-size:.97rem;line-height:1.9}
+.entry-body strong{color:var(--brick);font-weight:800}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.entry-card{animation:none}}
+
+.section-divider{display:flex;align-items:center;gap:12px;color:var(--umber)}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:2px;opacity:.25;background:repeating-linear-gradient(90deg,var(--umber) 0,var(--umber) 6px,transparent 6px,transparent 12px)}
+.section-divider span{opacity:.45}
+
+footer{background:var(--umber);color:var(--sand);text-align:center;padding:30px 20px;font-size:.9rem;border-top:4px solid var(--saffron)}
+.footer-logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:1.6rem;color:var(--saffron)}
+.footer-links{display:flex;gap:6px 20px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.footer-links a{color:var(--saffron);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">باغ مانگا</a>
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="translation.html" aria-current="page">دفترچه ترجمه</a></li>
+        <li><a href="blog.html">وبلاگ</a></li>
+        <li><a href="gallery.html">گالری</a></li>
+        <li><a href="contact.html">تماس</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="tile-bar"></div>
+<div class="page-header">
+  <h1>یادداشت‌های مطالعه</h1>
+  <p>یادداشت‌های روزانه‌ی یادگیری</p>
+  <small>勉強のひとことブログ（日々の勉強メモ）</small>
+</div>
+<div class="tile-bar"></div>
+
+<div class="container">
+
+  <a class="back-link" href="translation.html">→ بازگشت به دفترچه ترجمه</a>
+
+  <!-- ▼ サンプル記事（自分の日記に書き換えてください） -->
+  <div class="entry-card">
+    <div class="entry-header"><span class="entry-date">2026 · 12 · 17</span></div>
+    <div class="entry-body">
+      <p>ペルシャ語は右から左に書くのが新鮮。<strong>「あんたなんか人間じゃない」</strong>を訳すとき、<strong lang="fa">تو</strong> を入れるか省くかで、きつさがだいぶ変わるのが面白かった。</p>
+    </div>
+  </div>
+
+  <!-- 追加エントリーはここにコピペで増やす（新しい日付を上に） -->
+  <!--
+  <div class="section-divider"><span>•</span></div>
+  <div class="entry-card">
+    <div class="entry-header"><span class="entry-date">2026 · MM · DD</span></div>
+    <div class="entry-body">
+      <p>日記の内容をここに書く。</p>
+    </div>
+  </div>
+  -->
+
+</div>
+
+<footer>
+  <div class="footer-logo">باغ مانگا</div>
+  <div class="footer-links">
+    <a href="index.html">خانه</a>
+    <a href="translation.html">دفترچه ترجمه</a>
+    <a href="blog.html">وبلاگ</a>
+    <a href="gallery.html">گالری</a>
+    <a href="contact.html">تماس</a>
+  </div>
+  <p>© ۲۰۲۶ Azalea Creative Room</p>
+</footer>
+
+</body>
+</html>
