@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرهنگ لغت | باغ مانگا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --umber:#3b1c14; --brick:#8c3b2a; --brick-dk:#6b2a1d; --rust:#b5543a;
+  --saffron:#d1a145; --tile:#1f7d80; --sand:#ecd9bd; --sand-dk:#dcc59d;
+  --paper:#f6ead3; --ink:#2a130d;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1'/%3E%3Crect x='10' y='10' width='24' height='24' fill='none' stroke='%23d1a145' stroke-opacity='.45' stroke-width='1' transform='rotate(45 22 22)'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%23d1a145' fill-opacity='.35'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,Tahoma,sans-serif;
+  background:var(--sand);color:var(--ink);line-height:1.9;font-size:17px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+[lang="fa"]{unicode-bidi:isolate}
+
+/* ヘッダー（他ページと共通） */
+header.site{background:var(--umber);color:var(--sand);border-bottom:4px solid var(--saffron)}
+.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:30px;text-decoration:none;color:var(--saffron);line-height:1.3}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{text-decoration:none;font-weight:600;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--saffron);color:var(--saffron)}
+
+.tile-bar{height:14px;background:repeating-linear-gradient(90deg,var(--brick) 0,var(--brick) 18px,var(--saffron) 18px,var(--saffron) 36px,var(--tile) 36px,var(--tile) 54px,var(--sand) 54px,var(--sand) 72px)}
+
+.page-header{background:var(--brick) var(--star);color:var(--sand);text-align:center;padding:44px 20px 38px}
+.page-header h1{font-family:'Lalezar',Tahoma,sans-serif;font-weight:400;font-size:clamp(40px,8vw,60px);line-height:1.3;color:var(--saffron)}
+.page-header p{margin-top:4px}
+.page-header small{display:block;opacity:.8;font-size:.85rem}
+
+/* レイアウト：右に本文、左にサイドバー */
+.layout{max-width:1060px;margin:48px auto 80px;padding:0 20px;display:flex;gap:38px;align-items:flex-start}
+.main-col{flex:3;min-width:0}
+.sidebar-col{flex:1;min-width:190px;position:sticky;top:20px}
+
+.sidebar-block{direction:ltr;background:var(--paper);border:2px solid var(--sand-dk);border-radius:4px;box-shadow:4px 4px 0 var(--sand-dk);padding:20px}
+.sidebar-block h3{font-size:.95rem;font-weight:800;color:var(--rust);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--sand-dk)}
+.sidebar-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--umber);font-size:.88rem;font-weight:600;line-height:1.5;padding:9px 6px;border-bottom:1px dashed var(--sand-dk)}
+.sidebar-link::before{content:"▶";font-size:.65rem;color:var(--brick);flex-shrink:0}
+.sidebar-link:last-child{border-bottom:none}
+.sidebar-link:hover{background:var(--sand-dk);color:var(--brick)}
+
+.back-link{display:inline-block;color:var(--brick);text-decoration:none;font-weight:800;font-size:.92rem;margin-bottom:20px;border-bottom:2px solid transparent}
+.back-link:hover{border-bottom-color:var(--brick)}
+
+/* 検索 */
+.search-wrap{direction:ltr;position:relative;margin-bottom:12px}
+.search-input{width:100%;background:#fffaf0;border:2px solid var(--umber);border-radius:3px;box-shadow:3px 3px 0 var(--sand-dk);color:var(--ink);font:inherit;font-weight:600;font-size:1rem;padding:11px 46px 11px 16px}
+.search-input::placeholder{color:rgba(42,19,13,.45);font-weight:400}
+.search-input:focus{outline:none;border-color:var(--tile);box-shadow:3px 3px 0 var(--tile)}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.result-count{direction:ltr;font-weight:800;font-size:.85rem;color:var(--rust);margin-bottom:14px;min-height:1.4rem}
+
+/* 単語カード（中身は日本語メモ中心なので左から右） */
+.word-list{direction:ltr;display:flex;flex-direction:column;gap:14px}
+.word-card{background:var(--paper);border:2px solid var(--umber);border-radius:4px;box-shadow:4px 4px 0 var(--sand-dk);overflow:hidden;position:relative;transition:box-shadow .15s,transform .15s;cursor:pointer}
+.word-card::before{content:'';position:absolute;inset-block:0;left:0;width:5px;background:var(--brick)}
+.word-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rust)}
+.word-card.open{border-color:var(--brick)}
+.word-header{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:13px 16px 13px 22px;cursor:pointer}
+.word-header:focus-visible{outline:3px solid var(--tile);outline-offset:-3px}
+.word-fa-label{flex:1;min-width:90px;direction:rtl;text-align:left;font-size:1.3rem;font-weight:800;color:var(--umber);line-height:1.5}
+.word-ja-label{font-size:.9rem;font-weight:600;color:var(--rust)}
+.word-pos{font-size:.72rem;font-weight:800;background:var(--sand-dk);color:var(--umber);padding:1px 9px;border-radius:2px}
+.word-arrow{color:var(--brick);font-size:1.1rem;transition:transform .2s}
+.word-card.open .word-arrow{transform:rotate(90deg)}
+.word-detail{display:none;border-top:1px dashed var(--sand-dk);margin:0 16px 0 22px}
+.word-card.open .word-detail{display:block}
+.word-rom{padding-top:10px;font-size:.82rem;font-weight:800;color:var(--tile);letter-spacing:.5px}
+.word-meaning{padding:6px 0 12px;font-size:.92rem;line-height:1.85;border-bottom:1px dashed var(--sand-dk)}
+.word-meaning em{font-style:normal;font-weight:600;color:var(--tile)}
+.word-example{padding:12px 0 16px}
+.ex-fa{direction:rtl;text-align:right;font-size:1.1rem;font-weight:600;color:var(--brick);line-height:1.9;margin-bottom:2px}
+.ex-jp{font-size:.85rem;color:var(--rust)}
+.no-result{display:none;text-align:center;padding:36px 0;color:var(--rust);font-weight:600}
+
+footer{background:var(--umber);color:var(--sand);text-align:center;padding:30px 20px;font-size:.9rem;border-top:4px solid var(--saffron)}
+.footer-logo{font-family:'Lalezar',Tahoma,sans-serif;font-size:1.6rem;color:var(--saffron)}
+.footer-links{display:flex;gap:6px 20px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
+.footer-links a{color:var(--saffron);text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar-col{position:static;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="logo" href="index.html">باغ مانگا</a>
+    <nav aria-label="منوی اصلی">
+      <ul>
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="translation.html" aria-current="page">دفترچه ترجمه</a></li>
+        <li><a href="blog.html">وبلاگ</a></li>
+        <li><a href="gallery.html">گالری</a></li>
+        <li><a href="contact.html">تماس</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="tile-bar"></div>
+<div class="page-header">
+  <h1>فرهنگ لغت</h1>
+  <p>برای دیدن توضیح و مثال، روی واژه کلیک کنید</p>
+  <small>クリックで解説・例文を表示</small>
+</div>
+<div class="tile-bar"></div>
+
+<div class="layout">
+
+  <div class="main-col">
+    <a class="back-link" href="translation.html">→ بازگشت به دفترچه ترجمه</a>
+    <div class="search-wrap">
+      <input class="search-input" type="text" id="searchInput" dir="auto"
+        placeholder="単語を検索（ペルシャ語・ローマ字・日本語）…" oninput="filterWords()" autocomplete="off">
+      <span class="search-icon">🔍</span>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="word-list" id="wordList"></div>
+    <p class="no-result" id="noResult">見つかりませんでした。</p>
+  </div>
+
+  <aside class="sidebar-col">
+    <div class="sidebar-block">
+      <h3>📂 メニュー</h3>
+      <a class="sidebar-link" href="grammar.html">文法ノート</a>
+      <a class="sidebar-link" href="novel.html">小説翻訳</a>
+      <a class="sidebar-link" href="studyblog.html">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="dictionary.html">辞書</a>
+    </div>
+  </aside>
+
+</div>
+
+<footer>
+  <div class="footer-logo">باغ مانگا</div>
+  <div class="footer-links">
+    <a href="index.html">خانه</a>
+    <a href="translation.html">دفترچه ترجمه</a>
+    <a href="blog.html">وبلاگ</a>
+    <a href="gallery.html">گالری</a>
+    <a href="contact.html">تماس</a>
+  </div>
+  <p>© ۲۰۲۶ Azalea Creative Room</p>
+</footer>
+
+<script>
+  const words = [
+    { fa: "زندگی", rom: "zendegi", pos: "名詞",
+      ja: "人生・生活・命",
+      meaning: '英語の "life" に近い。後ろに <em lang="fa">ـام</em> を付けると「私の人生」（<em lang="fa">زندگی‌ام</em>）になる。',
+      exFa: "زندگی‌ام از همان لحظه آغاز شد.",
+      exJa: "その瞬間から私の人生は始まった。" },
+
+    { fa: "لحظه", rom: "lahze", pos: "名詞",
+      ja: "瞬間・ちょっとの間",
+      meaning: '<em lang="fa">از همان لحظه</em> で「まさにその瞬間から」。<em lang="fa">یک لحظه</em> で「ちょっと」。',
+      exFa: "یک لحظه صبر کن.",
+      exJa: "ちょっと待って。" },
+
+    { fa: "آغاز شدن", rom: "āghāz shodan", pos: "動詞",
+      ja: "始まる",
+      meaning: '名詞 <em lang="fa">آغاز</em>（始まり）＋ <em lang="fa">شدن</em>（なる）の複合動詞。話し言葉では <em lang="fa">شروع شدن</em> もよく使う。',
+      exFa: "فیلم آغاز شد.",
+      exJa: "映画が始まった。" },
+
+    { fa: "احساس کردن", rom: "ehsās kardan", pos: "動詞",
+      ja: "感じる・気がする",
+      meaning: '<em lang="fa">احساس می‌کنم ...</em> で「〜のような気がする」。<em lang="fa">احساس</em> は「感覚・感じ」という名詞。',
+      exFa: "احساس می‌کنم خسته‌ام.",
+      exJa: "疲れている気がする。" },
+
+    { fa: "گرفتن", rom: "gereftan", pos: "動詞",
+      ja: "取る・捕まえる・受け取る",
+      meaning: '現在形は <em lang="fa">می‌گیرم</em>（語幹は <em lang="fa">گیر</em>）。特定の目的語には <em lang="fa">را</em> を付ける。',
+      exFa: "دزد را گرفتند.",
+      exJa: "泥棒を捕まえた。" },
+
+    { fa: "پولدار", rom: "pooldār", pos: "形容詞",
+      ja: "金持ちの",
+      meaning: '<em lang="fa">پول</em>（お金）＋ <em lang="fa">دار</em>（持つ）。<em lang="fa">پولدار شدن</em> で「金持ちになる」。',
+      exFa: "او خیلی پولدار است.",
+      exJa: "彼はとても金持ちだ。" },
+
+    { fa: "شدن", rom: "shodan", pos: "動詞",
+      ja: "なる",
+      meaning: '現在形は <em lang="fa">می‌شوم</em>（私はなる）、過去形の3人称単数は <em lang="fa">شد</em>。名詞や形容詞の後ろに付けて「〜になる」を作る。',
+      exFa: "هوا سرد شد.",
+      exJa: "寒くなった。" },
+
+    { fa: "بدهی", rom: "bedehi", pos: "名詞",
+      ja: "借金・負債",
+      meaning: '複数形は <em lang="fa">بدهی‌ها</em>。<em lang="fa">بدهی درست کردن</em> は話し言葉で「借金を作る」。',
+      exFa: "بدهی‌هایم را پس دادم.",
+      exJa: "借金を返した。" },
+
+    { fa: "آدم", rom: "ādam", pos: "名詞",
+      ja: "人・人間（話し言葉）",
+      meaning: '日常会話の「人」。かたい文章では <em lang="fa">انسان</em> を使う。',
+      exFa: "او آدم خوبی است.",
+      exJa: "彼はいい人だ。" },
+
+    { fa: "انسان", rom: "ensān", pos: "名詞",
+      ja: "人間（かたい言い方）",
+      meaning: '文章語。<em lang="fa">آدم</em> より改まった「人間」。',
+      exFa: "انسان موجودی اجتماعی است.",
+      exJa: "人間は社会的な存在だ。" },
+
+    { fa: "اصلاً", rom: "aslan", pos: "副詞",
+      ja: "まったく・そもそも",
+      meaning: '否定文と一緒に使うと「全然〜ない」という強調になる。',
+      exFa: "اصلاً نمی‌دانم.",
+      exJa: "全然わからない。" },
+
+    { fa: "چه کار", rom: "che kār", pos: "表現",
+      ja: "何を・何の用事で",
+      meaning: '<em lang="fa">چه</em>（何）＋ <em lang="fa">کار</em>（こと・仕事）。<em lang="fa">چه کار می‌کنی؟</em> で「何してるの？」。',
+      exFa: "اینجا چه کار می‌کنی؟",
+      exJa: "ここで何してるの？" },
+
+    { fa: "تو", rom: "to", pos: "代名詞",
+      ja: "あなた・きみ・おまえ（親しい相手）",
+      meaning: '親しい相手や目下に使う「あなた」。丁寧に言うときは <em lang="fa">شما</em>。主語は省略できるが、あえて入れると強い言い方になる。',
+      exFa: "تو کجا می‌روی؟",
+      exJa: "どこに行くの？" },
+
+    { fa: "خب", rom: "khob", pos: "間投詞",
+      ja: "よし・さて・それで",
+      meaning: '話の切り替えや、気合いを入れる掛け声として使う会話表現。',
+      exFa: "خب، شروع کنیم!",
+      exJa: "よし、始めよう！" },
+
+    { fa: "یک‌شبه", rom: "yek-shabe", pos: "副詞",
+      ja: "一夜にして",
+      meaning: '<em lang="fa">یک</em>（1）＋ <em lang="fa">شب</em>（夜）。「一攫千金」のような急な変化を言うときに使う。',
+      exFa: "او یک‌شبه معروف شد.",
+      exJa: "彼は一夜にして有名になった。" },
+
+    { fa: "کاپا", rom: "kāpā", pos: "固有名詞",
+      ja: "河童",
+      meaning: '日本の妖怪の河童。ペルシャ語には同じ言葉がないので、音をそのまま写して使う。',
+      exFa: "کاپا در رودخانه زندگی می‌کند.",
+      exJa: "河童は川に住んでいる。" },
+
+    { fa: "داشتن", rom: "dāshtan", pos: "動詞",
+      ja: "持つ・〜しているところ",
+      meaning: '「持つ」の意味のほか、動詞の前に <em lang="fa">دارم / داری</em> などを置いて「〜しているところ」（進行）を表す、会話的な言い方がある。',
+      exFa: "دارم غذا می‌خورم.",
+      exJa: "ご飯を食べているところ。" },
+
+    /* 追加するときはここにコピペ
+    { fa: "ペルシャ語", rom: "ローマ字の読み", pos: "品詞",
+      ja: "日本語訳",
+      meaning: "解説文（ペルシャ語の語句は <em lang=\"fa\">…</em> で囲む）",
+      exFa: "例文（ペルシャ語）",
+      exJa: "例文（日本語）" },
+    */
+  ];
+
+  let currentQuery = '';
+
+  function filterWords() {
+    currentQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+    const filtered = words.filter(w =>
+      !currentQuery ||
+      w.fa.includes(currentQuery) ||
+      (w.rom || '').toLowerCase().includes(currentQuery) ||
+      w.ja.includes(currentQuery) ||
+      w.meaning.includes(currentQuery)
+    );
+    renderWords(filtered);
+  }
+
+  function renderWords(list) {
+    const container = document.getElementById('wordList');
+    const noResult  = document.getElementById('noResult');
+    const countEl   = document.getElementById('resultCount');
+    if (list.length === 0) {
+      container.innerHTML = '';
+      noResult.style.display = 'block';
+      noResult.textContent = '「' + currentQuery + '」は見つかりませんでした。';
+      countEl.textContent = '';
+      return;
+    }
+    noResult.style.display = 'none';
+    countEl.textContent = list.length + ' 件';
+    container.innerHTML = list.map(w => `
+      <div class="word-card">
+        <button type="button" class="word-header" aria-expanded="false">
+          <span class="word-fa-label" lang="fa">${w.fa}</span>
+          <span class="word-pos">${w.pos}</span>
+          <span class="word-ja-label">${w.ja}</span>
+          <span class="word-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="word-detail">
+          ${w.rom ? `<div class="word-rom">${w.rom}</div>` : ''}
+          <div class="word-meaning">${w.meaning}</div>
+          ${w.exFa ? `
+          <div class="word-example">
+            <div class="ex-fa" lang="fa">${w.exFa}</div>
+            <div class="ex-jp">${w.exJa || ''}</div>
+          </div>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('wordList').addEventListener('click', e => {
+    const card = e.target.closest('.word-card');
+    if (!card) return;
+    const open = card.classList.toggle('open');
+    card.querySelector('.word-header').setAttribute('aria-expanded', open);
+  });
+
+  filterWords();
+</script>
+</body>
+</html>
